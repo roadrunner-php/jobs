@@ -71,6 +71,7 @@ final class ConsumerOptionsTest
         Assert::instanceOf($consumerOptions->consumerOffset, ConsumerOffset::class);
         Assert::equals($consumerOptions->consumerOffset->type, OffsetType::AtStart);
         Assert::equals($consumerOptions->consumerOffset->value, 1);
+        Assert::null($consumerOptions->maxPollInterval);
     }
 
     public function testJsonSerialize(): void
@@ -138,5 +139,17 @@ JOSN);
     }
 }
 JOSN);
+    }
+
+    public function testJsonSerializeWithMaxPollInterval(): void
+    {
+        $interval = new \DateInterval('PT2M');
+        $options = new ConsumerOptions(
+            topics: ['my-topic'],
+            maxPollInterval: $interval,
+        );
+
+        Assert::same($options->maxPollInterval, $interval);
+        Assert::same($options->jsonSerialize()['max_poll_interval'], '120s');
     }
 }

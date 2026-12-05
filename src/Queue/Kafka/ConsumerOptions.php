@@ -31,6 +31,9 @@ final class ConsumerOptions implements \JsonSerializable
      *
      * @param ConsumerOffset $consumerOffset Sets the offset to start consuming from, or if OffsetOutOfRange is seen
      * while fetching, to restart consuming from.
+     *
+     * @param \DateInterval|null $maxPollInterval Maximum interval without a completed consumer poll while partitions
+     * are assigned before health checks report the consumer as stalled. Disabled when null.
      */
     public function __construct(
         public readonly array $topics = [],
@@ -39,6 +42,7 @@ final class ConsumerOptions implements \JsonSerializable
         public readonly int $minFetchMessageSize = self::CONSUMER_MIN_FETCH_MESSAGE_SIZE_DEFAULT_VALUE,
         public readonly array $consumePartitions = [],
         public readonly ConsumerOffset $consumerOffset = new ConsumerOffset(OffsetType::AtStart, 1),
+        public readonly ?\DateInterval $maxPollInterval = null,
     ) {
         // A developer must specify either topics or consumePartitions or both.
         if ($this->topics === []) {
@@ -64,6 +68,10 @@ final class ConsumerOptions implements \JsonSerializable
 
         foreach ($this->consumePartitions as $partition) {
             $data['consume_partitions'][$partition->topic][$partition->partition] = $partition->offset;
+        }
+
+        if ($this->maxPollInterval !== null) {
+            $data['max_poll_interval'] = Duration::format($this->maxPollInterval);
         }
 
         return $data;
