@@ -11,8 +11,17 @@ final class Duration
 {
     public static function format(\DateInterval $interval): string
     {
+        if (\is_int($interval->days)) {
+            $days = $interval->days;
+        } else {
+            if ($interval->y !== 0 || $interval->m !== 0) {
+                throw new \InvalidArgumentException('Calendar year and month components are not supported in Kafka durations.');
+            }
+            $days = $interval->d;
+        }
+
         $totalMicroseconds = (
-            ($interval->d * 86_400)
+            ($days * 86_400)
             + ($interval->h * 3_600)
             + ($interval->i * 60)
             + $interval->s

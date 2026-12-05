@@ -6,6 +6,7 @@ namespace Spiral\RoadRunner\Jobs\Tests\Unit\Queue\Kafka;
 
 use Spiral\RoadRunner\Jobs\Queue\Kafka\Duration;
 use Testo\Assert;
+use Testo\Expect;
 use Testo\Test;
 
 #[Test]
@@ -62,5 +63,30 @@ final class DurationTest
 
         $mixed = \DateInterval::createFromDateString('1 second -500 milliseconds');
         Assert::same(Duration::format($mixed), '500ms');
+    }
+
+    public function testFormatDiffIntervalUsesTotalDays(): void
+    {
+        $forward = (new \DateTimeImmutable('2026-01-01 00:00:00'))
+            ->diff(new \DateTimeImmutable('2026-02-04 02:30:00'));
+        Assert::same(Duration::format($forward), '2946600s');
+
+        $reverse = (new \DateTimeImmutable('2026-02-04 00:00:00'))
+            ->diff(new \DateTimeImmutable('2026-01-01 00:00:00'));
+        Assert::same(Duration::format($reverse), '-2937600s');
+    }
+
+    public function testFormatRejectsUnresolvedMonth(): void
+    {
+        Expect::exception(\InvalidArgumentException::class);
+
+        Duration::format(new \DateInterval('P1M'));
+    }
+
+    public function testFormatRejectsUnresolvedYear(): void
+    {
+        Expect::exception(\InvalidArgumentException::class);
+
+        Duration::format(new \DateInterval('P1Y'));
     }
 }
