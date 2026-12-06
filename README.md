@@ -100,6 +100,21 @@ $task = $queue->dispatch($task);
 var_dump($task->getId() . ' has been queued');
 ```
 
+### Creating Pipelines at Runtime
+
+Pipelines can also be declared from PHP, without listing them in `.rr.yaml`:
+
+```php
+use Spiral\RoadRunner\Jobs\Queue\MemoryCreateInfo;
+
+$queue = $jobs->create(new MemoryCreateInfo('runtime-queue'));
+
+// RoadRunner does not consume a declared pipeline until it is resumed
+$queue->resume();
+
+$queue->dispatch($queue->create('ping', '{"site": "https://example.com"}'));
+```
+
 ### Consuming Tasks
 
 The consumer runs inside a RoadRunner worker (`consumer.php` from the configuration above), receives tasks and acknowledges them:
