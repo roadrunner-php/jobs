@@ -15,7 +15,7 @@ final class ConsumerGroupOptions implements \JsonSerializable
      * @param \DateInterval|null $sessionTimeout sets the consumer group session timeout.
      * @param \DateInterval|null $rebalanceTimeout sets the consumer group rebalance timeout.
      * @param \DateInterval|null $heartbeatInterval sets the consumer group heartbeat interval.
-     * @param list<GroupBalancer>|null $balancers sets the ordered list of partition assignment strategies.
+     * @param array<GroupBalancer>|null $balancers sets the ordered list of partition assignment strategies.
      */
     public function __construct(
         public readonly ?string $groupId = null,
@@ -52,10 +52,11 @@ final class ConsumerGroupOptions implements \JsonSerializable
         }
 
         if ($this->balancers !== null && $this->balancers !== []) {
-            $data['balancers'] = \array_map(
+            # Keys other than 0..n-1 would make json_encode emit an object, which RR rejects.
+            $data['balancers'] = \array_values(\array_map(
                 static fn(GroupBalancer $balancer): string => $balancer->value,
                 $this->balancers,
-            );
+            ));
         }
 
         return $data;

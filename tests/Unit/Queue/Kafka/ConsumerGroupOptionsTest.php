@@ -91,4 +91,17 @@ final class ConsumerGroupOptionsTest
             'block_rebalance_on_poll' => false,
         ]);
     }
+
+    public function testBalancersSerializeAsJsonList(): void
+    {
+        $options = new ConsumerGroupOptions(
+            groupId: 'my-group',
+            balancers: [1 => GroupBalancer::Range, 'fallback' => GroupBalancer::Sticky],
+        );
+
+        Assert::same(
+            \json_encode($options),
+            '{"group_id":"my-group","block_rebalance_on_poll":false,"balancers":["range","sticky"]}',
+        );
+    }
 }

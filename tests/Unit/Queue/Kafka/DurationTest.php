@@ -89,4 +89,37 @@ final class DurationTest
 
         Duration::format(new \DateInterval('P1Y'));
     }
+
+    public function testFormatMaxGoDuration(): void
+    {
+        $max = new \DateInterval('PT9223372036S');
+        $max->f = 0.854775;
+        Assert::same(Duration::format($max), '9223372036s854775us');
+
+        $max->invert = 1;
+        Assert::same(Duration::format($max), '-9223372036s854775us');
+    }
+
+    public function testFormatRejectsDurationBeyondGoRange(): void
+    {
+        Expect::exception(\InvalidArgumentException::class);
+
+        $tooLong = new \DateInterval('PT9223372036S');
+        $tooLong->f = 0.854776;
+        Duration::format($tooLong);
+    }
+
+    public function testFormatRejectsDaysBeyondGoRange(): void
+    {
+        Expect::exception(\InvalidArgumentException::class);
+
+        Duration::format(new \DateInterval('P200000D'));
+    }
+
+    public function testFormatRejectsIntegerOverflow(): void
+    {
+        Expect::exception(\InvalidArgumentException::class);
+
+        Duration::format(new \DateInterval('P400000000D'));
+    }
 }

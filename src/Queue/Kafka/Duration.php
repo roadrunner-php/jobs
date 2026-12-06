@@ -9,6 +9,11 @@ namespace Spiral\RoadRunner\Jobs\Queue\Kafka;
  */
 final class Duration
 {
+    /**
+     * Go's time.Duration is an int64 count of nanoseconds; longer values fail time.ParseDuration.
+     */
+    private const MAX_MICROSECONDS = 9_223_372_036_854_775;
+
     public static function format(\DateInterval $interval): string
     {
         if (\is_int($interval->days)) {
@@ -26,6 +31,11 @@ final class Duration
             + ($interval->i * 60)
             + $interval->s
         ) * 1_000_000 + (int) \round($interval->f * 1_000_000.0);
+
+        # Integer overflow silently turns the sum into a float.
+        if (!\is_int($totalMicroseconds) || \abs($totalMicroseconds) > self::MAX_MICROSECONDS) {
+            throw new \InvalidArgumentException('Kafka durations must fit into Go time.Duration (about 292 years).');
+        }
 
         if ($interval->invert === 1) {
             $totalMicroseconds = -$totalMicroseconds;
