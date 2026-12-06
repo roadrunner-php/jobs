@@ -12,6 +12,7 @@
     xsi:schemaLocation="https://getpsalm.org/schema/config vendor/vimeo/psalm/config.xsd"
     findUnusedBaselineEntry="true"
     findUnusedCode="false"
+    findUnusedPsalmSuppress="true"
 >
     <issueHandlers>
         <RedundantConditionGivenDocblockType errorLevel="suppress" />

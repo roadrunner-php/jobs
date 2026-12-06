@@ -8,7 +8,6 @@ use Spiral\RoadRunner\Jobs\Exception\JobsException;
 use Spiral\RoadRunner\Jobs\Queue\Driver;
 
 /**
- * @psalm-suppress MissingImmutableAnnotation The implementation of this task is mutable.
  * @method void ack()
  * @method void nack(string|\Stringable|\Throwable $message, bool $redelivery = false)
  * @method void requeue(string|\Stringable|\Throwable $message)

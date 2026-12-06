@@ -46,8 +46,6 @@ final class PreparedTask extends Task implements PreparedTaskInterface, OptionsA
 
     /**
      * @psalm-mutation-free
-     * @psalm-suppress MoreSpecificReturnType
-     * @psalm-suppress LessSpecificReturnStatement
      */
     #[\Override]
     public function withDelay(int $seconds): self
@@ -71,10 +69,6 @@ final class PreparedTask extends Task implements PreparedTaskInterface, OptionsA
         return $this->options->getPriority();
     }
 
-    /**
-     * @psalm-suppress MoreSpecificReturnType
-     * @psalm-suppress LessSpecificReturnStatement
-     */
     public function withPriority(int $priority): self
     {
         assert($priority >= 0, 'Precondition [priority >= 0] failed');
