@@ -59,7 +59,7 @@
         "ramsey/uuid": "^4",
         "roadrunner/api-dto": "^2.1",
         "roadrunner/goridge": "^4.5",
-        "roadrunner/roadrunner": "^3.0",
+        "roadrunner/roadrunner": "^3.4",
         "roadrunner/worker": "^3.8"
     },
     "require-dev": {

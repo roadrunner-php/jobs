@@ -12,9 +12,9 @@ final class ConsumerGroupOptions implements \JsonSerializable
      * @param non-empty-string|null $groupId sets the group to consume. Required if using group consumer.
      * @param bool $blockRebalanceOnPoll switches the client to block rebalances whenever you poll.
      * @param non-empty-string|null $instanceId sets the static member instance ID for the consumer group.
-     * @param \DateInterval|null $sessionTimeout sets the consumer group session timeout.
-     * @param \DateInterval|null $rebalanceTimeout sets the consumer group rebalance timeout.
-     * @param \DateInterval|null $heartbeatInterval sets the consumer group heartbeat interval.
+     * @param \DateInterval|null $sessionTimeout sets the consumer group session timeout. Requires RoadRunner 3.4.0 or later.
+     * @param \DateInterval|null $rebalanceTimeout sets the consumer group rebalance timeout. Requires RoadRunner 3.4.0 or later.
+     * @param \DateInterval|null $heartbeatInterval sets the consumer group heartbeat interval. Requires RoadRunner 3.4.0 or later.
      * @param array<GroupBalancer>|null $balancers sets the ordered list of partition assignment strategies.
      */
     public function __construct(
