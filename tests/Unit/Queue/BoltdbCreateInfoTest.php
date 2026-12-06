@@ -53,9 +53,16 @@ final class BoltdbCreateInfoTest
             'priority' => $priority,
             'prefetch' => $prefetch,
             'file' => $file,
-            'permissions' => 0755,
+            'permissions' => '755',
         ];
 
         Assert::equals($boltdbCreateInfo->toArray(), $expectedArray);
+    }
+
+    public function testToArraySendsPermissionsAsOctalString(): void
+    {
+        $boltdbCreateInfo = new BoltdbCreateInfo('test_queue', permissions: 0640);
+
+        Assert::same($boltdbCreateInfo->toArray()['permissions'], '640');
     }
 }

@@ -12,7 +12,6 @@ use Spiral\RoadRunner\Jobs\Tests\Acceptance\Support\RoadRunner;
 use Testo\Assert;
 use Testo\Core\Exception\SkipTest;
 use Testo\Expect;
-use Testo\Skip;
 use Testo\Test;
 
 /**
@@ -59,7 +58,6 @@ final class PipelinesTest
         Assert::true(\is_file($file));
     }
 
-    #[Skip('BoltdbCreateInfo sends permissions as a decimal string, RoadRunner parses them as octal, see https://github.com/roadrunner-php/jobs/issues/98')]
     public function createsBoltdbFileWithGivenPermissions(): void
     {
         if (\PHP_OS_FAMILY === 'Windows') {

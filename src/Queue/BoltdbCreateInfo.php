@@ -38,7 +38,7 @@ final class BoltdbCreateInfo extends CreateInfo
         return \array_merge(parent::toArray(), [
             'prefetch' => $this->prefetch,
             'file' => $this->file,
-            'permissions' => $this->permissions,
+            'permissions' => \decoct($this->permissions),
         ]);
     }
 }
