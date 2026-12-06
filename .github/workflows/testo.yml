@@ -22,5 +22,7 @@ jobs:
       dependencies: >-
         ['lowest', 'highest']
       codecov: true
+      # The Acceptance suite needs a RoadRunner binary and runs in acceptance.yml
+      run: vendor/bin/testo --suite=Unit
     secrets:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}

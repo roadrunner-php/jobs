@@ -1,0 +1,66 @@
+---
+
+name: Acceptance Tests
+
+on:  # yamllint disable-line rule:truthy
+  pull_request:
+  push:
+    branches: [4.x]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  acceptance:
+    name: PHP ${{ matrix.php }}, RoadRunner ${{ matrix.rr }}, ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        php: ['8.2', '8.5']
+        # The lowest and the newest RoadRunner covered by roadrunner/roadrunner in composer.json
+        rr: ['3.0.0', '3.3.2']
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: sockets
+          coverage: none
+
+      - name: Install Composer dependencies
+        uses: ramsey/composer-install@v4
+        with:
+          dependency-versions: highest
+
+      - name: Download RoadRunner
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RR_VERSION: ${{ matrix.rr }}
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            asset="roadrunner-$RR_VERSION-windows-amd64"; archive="$asset.zip"; binary=rr.exe
+          else
+            asset="roadrunner-$RR_VERSION-linux-amd64"; archive="$asset.tar.gz"; binary=rr
+          fi
+          gh release download "v$RR_VERSION" --repo roadrunner-server/roadrunner --pattern "$archive" --dir runtime/rr
+          cd runtime/rr
+          if [ "$RUNNER_OS" = "Windows" ]; then unzip -q "$archive"; else tar -xzf "$archive"; fi
+          echo "RR_BINARY=$GITHUB_WORKSPACE/runtime/rr/$asset/$binary" >> "$GITHUB_ENV"
+
+      # The tests start RoadRunner from RR_BINARY with a PHP worker from tests/Acceptance/Fixture
+      - name: Run acceptance tests
+        run: php vendor/bin/testo --suite=Acceptance
