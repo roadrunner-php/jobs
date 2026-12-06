@@ -20,13 +20,16 @@ final class ProducerOptions implements \JsonSerializable
      *
      * @param \DateInterval|null $requestTimeout sets how long Kafka broker's are allowed to respond produce requests,
      * overriding the default 10s. If a broker exceeds this duration, it will reply with a request timeout error.
+     * Requires RoadRunner 3.4.0 or later.
      *
      * @param \DateInterval|null $deliveryTimeout sets a rough time of how long a record can sit around in a batch before
      * timing out, overriding the unlimited default. If idempotency is enabled (as it is by default), this option is
      * only enforced if it is safe to do so without creating invalid sequence numbers.
+     * Requires RoadRunner 3.4.0 or later.
      *
      * @param \DateInterval|null $transactionTimeout sets the allowed for a transaction, overriding the default 40s. It is
      * a good idea to keep this less than a group's session timeout.
+     * Requires RoadRunner 3.4.0 or later.
      *
      * @param CompressionCodec|null $compressionCodec sets the compression codec to use for producing records.
      * Default is chosen in the order preferred based on broker support.
@@ -50,15 +53,15 @@ final class ProducerOptions implements \JsonSerializable
         ];
 
         if ($this->requestTimeout !== null) {
-            $data['request_timeout'] = $this->convertDateIntervalToString($this->requestTimeout);
+            $data['request_timeout'] = Duration::format($this->requestTimeout);
         }
 
         if ($this->deliveryTimeout !== null) {
-            $data['delivery_timeout'] = $this->convertDateIntervalToString($this->deliveryTimeout);
+            $data['delivery_timeout'] = Duration::format($this->deliveryTimeout);
         }
 
         if ($this->transactionTimeout !== null) {
-            $data['transaction_timeout'] = $this->convertDateIntervalToString($this->transactionTimeout);
+            $data['transaction_timeout'] = Duration::format($this->transactionTimeout);
         }
 
         if ($this->requiredAcks !== null) {
@@ -70,10 +73,5 @@ final class ProducerOptions implements \JsonSerializable
         }
 
         return $data;
-    }
-
-    private function convertDateIntervalToString(\DateInterval $interval): string
-    {
-        return $interval->format('%s') . 's';
     }
 }

@@ -34,6 +34,7 @@ final class ConsumerOptions implements \JsonSerializable
      *
      * @param \DateInterval|null $maxPollInterval Maximum interval without a completed consumer poll while partitions
      * are assigned before health checks report the consumer as stalled. Disabled when null.
+     * Requires RoadRunner 3.4.0 or later.
      */
     public function __construct(
         public readonly array $topics = [],

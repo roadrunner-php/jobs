@@ -8,6 +8,7 @@ use Spiral\RoadRunner\Jobs\Queue\Kafka\Acks;
 use Spiral\RoadRunner\Jobs\Queue\Kafka\CompressionCodec;
 use Spiral\RoadRunner\Jobs\Queue\Kafka\ProducerOptions;
 use Testo\Assert;
+use Testo\Expect;
 use Testo\Test;
 
 #[Test]
@@ -70,5 +71,30 @@ final class ProducerOptionsTest
     "compression_codec": "gzip"
 }
 JSON);
+    }
+
+    public function testTimeoutsKeepMinutesHoursAndFractions(): void
+    {
+        $deliveryTimeout = new \DateInterval('PT1M30S');
+        $deliveryTimeout->f = 0.25;
+
+        $options = new ProducerOptions(
+            requestTimeout: new \DateInterval('PT2M'),
+            deliveryTimeout: $deliveryTimeout,
+            transactionTimeout: new \DateInterval('PT1H'),
+        );
+
+        $data = $options->jsonSerialize();
+
+        Assert::same($data['request_timeout'], '120s');
+        Assert::same($data['delivery_timeout'], '90s250ms');
+        Assert::same($data['transaction_timeout'], '3600s');
+    }
+
+    public function testTimeoutRejectsCalendarMonths(): void
+    {
+        Expect::exception(\InvalidArgumentException::class);
+
+        (new ProducerOptions(requestTimeout: new \DateInterval('P1M')))->jsonSerialize();
     }
 }
