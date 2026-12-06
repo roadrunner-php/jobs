@@ -70,7 +70,7 @@ class Options implements OptionsInterface, WritableHeadersInterface, \JsonSerial
     /**
      * @psalm-immutable
      * @param positive-int|0 $delay
-     * @return $this
+     * @return static
      */
     public function withDelay(int $delay): self
     {
@@ -85,7 +85,7 @@ class Options implements OptionsInterface, WritableHeadersInterface, \JsonSerial
     /**
      * @psalm-immutable
      * @param positive-int|0 $priority
-     * @return $this
+     * @return static
      */
     public function withPriority(int $priority): self
     {
@@ -99,7 +99,7 @@ class Options implements OptionsInterface, WritableHeadersInterface, \JsonSerial
 
     /**
      * @psalm-immutable
-     * @return $this
+     * @return static
      */
     public function withAutoAck(bool $autoAck): self
     {

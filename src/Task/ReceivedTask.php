@@ -16,7 +16,7 @@ use Spiral\RoadRunner\WorkerInterface;
  *
  * @psalm-import-type TypeEnum from Type
  *
- * @psalm-suppress MissingImmutableAnnotation The implementation of this task is mutable.
+ * @psalm-suppress ImmutableDependency The implementation of this task is mutable: ack/nack change its state.
  */
 class ReceivedTask extends QueuedTask implements ReceivedTaskInterface
 {
@@ -125,12 +125,18 @@ class ReceivedTask extends QueuedTask implements ReceivedTaskInterface
         $this->respond(Type::REQUEUE, $data);
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[\Override]
     public function isCompleted(): bool
     {
         return $this->completed !== null;
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[\Override]
     public function isSuccessful(): bool
     {
@@ -138,6 +144,9 @@ class ReceivedTask extends QueuedTask implements ReceivedTaskInterface
         return $this->completed === Type::SUCCESS || $this->completed === Type::ACK;
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[\Override]
     public function isFails(): bool
     {
@@ -148,6 +157,7 @@ class ReceivedTask extends QueuedTask implements ReceivedTaskInterface
     }
 
     /**
+     * @psalm-mutation-free
      * @psalm-suppress MoreSpecificReturnType
      * @psalm-suppress LessSpecificReturnStatement
      */

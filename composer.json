@@ -63,14 +63,14 @@
         "roadrunner/worker": "^3.8"
     },
     "require-dev": {
+        "bamarni/composer-bin-plugin": "^1.8",
         "google/protobuf": "^3.17 || ^4.0 || ^5.0",
         "llm/skills": "^1.14",
         "mockery/mockery": "^1.6",
         "roxblnfk/unpoly": "^1.8",
-        "spiral/code-style": "^2.3.1",
+        "testo/bridge-infection": "^0.1.9",
         "testo/bridge-mockery": "^0.1.2",
-        "testo/testo": "^0.10.55",
-        "vimeo/psalm": "^6 || ^7"
+        "testo/testo": "^0.10.55"
     },
     "replace": {
         "spiral/roadrunner-jobs": "self.version"
@@ -86,13 +86,24 @@
         }
     },
     "scripts": {
-        "cs:diff": "php-cs-fixer fix --dry-run -v --diff",
-        "cs:fix": "php-cs-fixer fix -v",
-        "tests": "testo",
-        "psalm": "psalm --no-cache"
+        "cs:diff": "php-cs-fixer fix --dry-run -v --diff --config=vendor-bin/code-style/.php-cs-fixer.dist.php",
+        "cs:fix": "php-cs-fixer fix -v --config=vendor-bin/code-style/.php-cs-fixer.dist.php",
+        "infect": [
+            "@putenv XDEBUG_MODE=coverage",
+            "infection --threads=max --min-msi=85 --min-covered-msi=85"
+        ],
+        "infect:ci": [
+            "@putenv XDEBUG_MODE=coverage",
+            "infection --ansi --threads=max --logger-github --show-mutations=0 --min-msi=85 --min-covered-msi=85"
+        ],
+        "psalm": "psalm -c vendor-bin/psalm/psalm.xml",
+        "psalm:baseline": "psalm -c vendor-bin/psalm/psalm.xml --set-baseline=vendor-bin/psalm/psalm-baseline.xml",
+        "psalm:ci": "psalm -c vendor-bin/psalm/psalm.xml --output-format=github --shepherd --show-info=false --stats --threads=4",
+        "tests": "testo"
     },
     "config": {
         "allow-plugins": {
+            "bamarni/composer-bin-plugin": true,
             "llm/skills": true
         },
         "sort-packages": true,
@@ -100,6 +111,13 @@
             "ignore": {
                 "GHSA-g9pc-8g42-g6vq": "False positive: the range < 2025.1.0 also matches RoadRunner 3.x, which is not affected"
             }
+        }
+    },
+    "extra": {
+        "bamarni-bin": {
+            "bin-links": true,
+            "forward-command": false,
+            "target-directory": "vendor-bin"
         }
     },
     "minimum-stability": "dev",
