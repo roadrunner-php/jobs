@@ -29,10 +29,6 @@ final class KafkaOptions extends Options implements KafkaOptionsInterface
         \assert($this->offset >= 0, 'Precondition [offset >= 0] failed');
     }
 
-    /**
-     * @psalm-suppress MoreSpecificReturnType
-     * @psalm-suppress LessSpecificReturnStatement
-     */
     #[\Override]
     public static function from(OptionsInterface $options): self
     {

@@ -48,7 +48,6 @@ final class Consumer implements ConsumerInterface
     /**
      * @throws ReceivedTaskException
      * @throws SerializationException
-     * @psalm-suppress ArgumentTypeCoercion
      */
     #[\Override]
     public function waitTask(): ?ReceivedTaskInterface

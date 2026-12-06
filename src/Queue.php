@@ -43,15 +43,10 @@ final class Queue implements QueueInterface
         return $this->options;
     }
 
-    /**
-     * @psalm-suppress MoreSpecificReturnType
-     * @psalm-suppress LessSpecificReturnStatement
-     */
     #[\Override]
     public function withDefaultOptions(?OptionsInterface $options = null): self
     {
         $self = clone $this;
-        /** @psalm-suppress PropertyTypeCoercion */
         $self->options = $options ?? new Options();
 
         return $self;

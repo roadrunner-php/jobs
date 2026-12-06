@@ -158,8 +158,6 @@ class ReceivedTask extends QueuedTask implements ReceivedTaskInterface
 
     /**
      * @psalm-mutation-free
-     * @psalm-suppress MoreSpecificReturnType
-     * @psalm-suppress LessSpecificReturnStatement
      */
     #[\Override]
     public function withDelay(int $seconds): self

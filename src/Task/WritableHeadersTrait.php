@@ -17,8 +17,6 @@ trait WritableHeadersTrait
      * @param non-empty-string $name
      * @param non-empty-string|iterable<non-empty-string> $value
      * @return static
-     * @psalm-suppress MoreSpecificReturnType
-     * @psalm-suppress LessSpecificReturnStatement
      */
     public function withAddedHeader(string $name, string|iterable $value): self
     {
@@ -42,8 +40,6 @@ trait WritableHeadersTrait
      * @param non-empty-string $name
      * @param non-empty-string|iterable<non-empty-string> $value
      * @return static
-     * @psalm-suppress MoreSpecificReturnType
-     * @psalm-suppress LessSpecificReturnStatement
      */
     public function withHeader(string $name, string|iterable $value): self
     {
@@ -65,8 +61,6 @@ trait WritableHeadersTrait
     /**
      * @param non-empty-string $name
      * @return static
-     * @psalm-suppress MoreSpecificReturnType
-     * @psalm-suppress LessSpecificReturnStatement
      */
     public function withoutHeader(string $name): self
     {
