@@ -6,14 +6,13 @@
         "roadrunner",
         "jobs",
         "queue",
-        "queues",
-        "worker",
+        "sdk",
         "amqp",
         "kafka",
         "sqs",
-        "beanstalk",
         "nats"
     ],
+    "homepage": "https://roadrunner.dev/",
     "license": "MIT",
     "authors": [
         {
@@ -41,13 +40,12 @@
             "homepage": "https://github.com/roadrunner-server/roadrunner/graphs/contributors"
         }
     ],
-    "homepage": "https://roadrunner.dev/",
     "support": {
-        "docs": "https://docs.roadrunner.dev/docs/queues-and-jobs/overview-queues",
-        "issues": "https://github.com/roadrunner-server/roadrunner/issues",
+        "issues": "https://github.com/roadrunner-php/jobs/issues",
         "source": "https://github.com/roadrunner-php/jobs",
+        "docs": "https://docs.roadrunner.dev/docs/queues-and-jobs/overview-queues",
         "forum": "https://forum.roadrunner.dev/",
-        "chat": "https://discord.gg/V6EK4he"
+        "chat": "https://discord.gg/spiralphp"
     },
     "funding": [
         {
