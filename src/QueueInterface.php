@@ -32,7 +32,7 @@ interface QueueInterface
      * Please note that the settings for already created tasks will NOT
      * be changed.
      *
-     * @return $this
+     * @return static
      */
     public function withDefaultOptions(?OptionsInterface $options): self;
 

@@ -30,6 +30,7 @@ trait WritableHeadersTrait
         /** @var array<non-empty-string> $headers */
         $headers = $this->headers[$name] ?? [];
 
+        /** @psalm-suppress ImpureMethodCall A caller-supplied iterable may be a generator; the headers are only read from it. */
         foreach ($value as $item) {
             $headers[] = $item;
         }
@@ -53,6 +54,7 @@ trait WritableHeadersTrait
         $self = clone $this;
         $self->headers[$name] = [];
 
+        /** @psalm-suppress ImpureMethodCall A caller-supplied iterable may be a generator; the headers are only read from it. */
         foreach ($value as $item) {
             $self->headers[$name][] = (string) $item;
         }

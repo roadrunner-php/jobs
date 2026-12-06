@@ -38,6 +38,7 @@ abstract class Task implements TaskInterface
     #[\Override]
     public function getPayload(): string
     {
+        /** @psalm-suppress ImpureMethodCall A Stringable payload is expected to render without side effects. */
         return (string) $this->payload;
     }
 }

@@ -52,7 +52,7 @@ final class KafkaOptions extends Options implements KafkaOptionsInterface
     /**
      * @psalm-immutable
      * @param int<0, max> $partition
-     * @return $this
+     * @return static
      */
     public function withPartition(int $partition): self
     {
@@ -67,7 +67,7 @@ final class KafkaOptions extends Options implements KafkaOptionsInterface
     /**
      * @psalm-immutable
      * @param int<0, max> $offset
-     * @return $this
+     * @return static
      */
     public function withOffset(int $offset): self
     {
@@ -81,7 +81,7 @@ final class KafkaOptions extends Options implements KafkaOptionsInterface
 
     /**
      * @psalm-immutable
-     * @return $this
+     * @return static
      */
     public function withMetadata(string $metadata): self
     {
@@ -94,7 +94,7 @@ final class KafkaOptions extends Options implements KafkaOptionsInterface
     /**
      * @psalm-immutable
      * @param non-empty-string $topic
-     * @return $this
+     * @return static
      */
     public function withTopic(string $topic): self
     {

@@ -18,7 +18,7 @@ interface OptionsAwareInterface
      * immutability of the message, and MUST return an instance that has the
      * new {@see OptionsInterface} implementation.
      *
-     * @return $this
+     * @return static
      */
     public function withOptions(OptionsInterface $options): self;
 }

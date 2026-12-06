@@ -8,7 +8,7 @@ use Spiral\RoadRunner\Jobs\Queue\Driver;
 use Spiral\RoadRunner\WorkerInterface;
 
 /**
- * @psalm-suppress MutableDependency, MissingImmutableAnnotation
+ * @psalm-suppress ImmutableDependency Mutable like its parent ReceivedTask.
  */
 final class KafkaReceivedTask extends ReceivedTask
 {

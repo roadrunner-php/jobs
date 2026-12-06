@@ -9,7 +9,7 @@ use Spiral\RoadRunner\Jobs\OptionsAwareInterface;
 use Spiral\RoadRunner\Jobs\OptionsInterface;
 
 /**
- * @psalm-suppress MissingImmutableAnnotation QueuedTask class is mutable.
+ * @psalm-suppress ImmutableDependency PreparedTask is not immutable: it holds a mutable OptionsInterface.
  */
 final class PreparedTask extends Task implements PreparedTaskInterface, OptionsAwareInterface
 {
@@ -45,6 +45,7 @@ final class PreparedTask extends Task implements PreparedTaskInterface, OptionsA
     }
 
     /**
+     * @psalm-mutation-free
      * @psalm-suppress MoreSpecificReturnType
      * @psalm-suppress LessSpecificReturnStatement
      */
@@ -117,6 +118,9 @@ final class PreparedTask extends Task implements PreparedTaskInterface, OptionsA
         return $self;
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     public function __clone()
     {
         $this->options = clone $this->options;
