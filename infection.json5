@@ -4,6 +4,8 @@
         "directories": ["src"]
     },
     "testFramework": "testo",
+    // Acceptance tests need a RoadRunner binary (RR_BINARY) that the mutation job does not install
+    "testFrameworkOptions": "--suite=Unit",
     "tmpDir": "runtime",
     "timeout": 10,
     "logs": {
