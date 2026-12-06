@@ -12,6 +12,8 @@
 [![Documentation](https://img.shields.io/badge/Documentation-blue?style=for-the-badge&logo=gitbook&logoColor=white)](https://docs.roadrunner.dev/docs/queues-and-jobs/overview-queues)
 [![Sponsor](https://img.shields.io/static/v1?style=for-the-badge&label=&message=Sponsor&logo=githubsponsors&logoColor=white&color=%23EA4AAA)](https://github.com/sponsors/roadrunner-server)
 
+[![Tests](https://github.com/roadrunner-php/jobs/actions/workflows/testo.yml/badge.svg?branch=4.x)](https://github.com/roadrunner-php/jobs/actions/workflows/testo.yml?query=branch%3A4.x)
+[![Codecov](https://codecov.io/gh/roadrunner-php/jobs/branch/4.x/graph/badge.svg)](https://app.codecov.io/gh/roadrunner-php/jobs/tree/4.x)
 [![Psalm Level](https://shepherd.dev/github/roadrunner-php/jobs/level.svg)](https://shepherd.dev/github/roadrunner-php/jobs)
 [![Type Coverage](https://shepherd.dev/github/roadrunner-php/jobs/coverage.svg)](https://shepherd.dev/github/roadrunner-php/jobs)
 [![Mutation testing badge](https://img.shields.io/endpoint?style=flat&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2Froadrunner-php%2Fjobs%2F4.x)](https://dashboard.stryker-mutator.io/reports/github.com/roadrunner-php/jobs/4.x)
