@@ -97,6 +97,10 @@
             "@putenv XDEBUG_MODE=coverage",
             "infection --ansi --threads=max --logger-github --show-mutations=0 --min-msi=85 --min-covered-msi=85"
         ],
+        "infect:ci-diff": [
+            "@putenv XDEBUG_MODE=coverage",
+            "infection --ansi --threads=max --logger-github --show-mutations=0 --min-msi=85 --min-covered-msi=85 --git-diff-lines --ignore-msi-with-no-mutations"
+        ],
         "psalm": "psalm -c vendor-bin/psalm/psalm.xml",
         "psalm:baseline": "psalm -c vendor-bin/psalm/psalm.xml --set-baseline=vendor-bin/psalm/psalm-baseline.xml",
         "psalm:ci": "psalm -c vendor-bin/psalm/psalm.xml --output-format=github --shepherd --show-info=false --stats --threads=4",
