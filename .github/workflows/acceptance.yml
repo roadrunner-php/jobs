@@ -58,7 +58,7 @@ jobs:
           fi
           gh release download "v$RR_VERSION" --repo roadrunner-server/roadrunner --pattern "$archive" --dir runtime/rr
           cd runtime/rr
-          if [ "$RUNNER_OS" = "Windows" ]; then unzip -q "$archive"; else tar -xzf "$archive"; fi
+          if [ "$RUNNER_OS" = "Windows" ]; then 7z x "$archive" > /dev/null; else tar -xzf "$archive"; fi
           echo "RR_BINARY=$GITHUB_WORKSPACE/runtime/rr/$asset/$binary" >> "$GITHUB_ENV"
 
       # The tests start RoadRunner from RR_BINARY with a PHP worker from tests/Acceptance/Fixture
